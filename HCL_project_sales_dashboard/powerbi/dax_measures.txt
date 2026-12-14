@@ -1,0 +1,67 @@
+-- =====================================================================
+-- Power BI DAX Measures Repository (25+ Verified Measures)
+-- Project: Sales Performance Dashboard (Retail & E-Commerce)
+-- Author: Sanu Mishra (Roll No: 2500321530168)
+-- Table: _Measures (disconnected measure table in Power BI Desktop)
+-- =====================================================================
+
+-- 1. Core Financial & Volume KPIs (5+ Required KPIs)
+Total Net Sales = SUM(fact_sales[sales])
+Total Gross Sales = SUM(fact_sales[gross_sales])
+Total Discount Amount = SUM(fact_sales[discount_amount])
+Total Cost = SUM(fact_sales[cost])
+Total Profit = SUM(fact_sales[profit])
+Total Orders = COUNTROWS(fact_sales)
+Total Units Sold = SUM(fact_sales[quantity])
+Unique Customers = DISTINCTCOUNT(fact_sales[customer_key])
+
+-- 2. Ratio & Margin Measures
+Gross Profit Margin % = DIVIDE([Total Profit], [Total Net Sales], 0)
+Average Order Value = DIVIDE([Total Net Sales], [Total Orders], 0)
+Avg Units Per Order = DIVIDE([Total Units Sold], [Total Orders], 0)
+Effective Discount % = DIVIDE([Total Discount Amount], [Total Gross Sales], 0)
+Revenue Per Customer = DIVIDE([Total Net Sales], [Unique Customers], 0)
+
+-- 3. Returns & Fulfillment Quality Measures
+Returned Orders = CALCULATE(COUNTROWS(fact_sales), fact_sales[returned] = "Yes")
+Return Rate % = DIVIDE([Returned Orders], [Total Orders], 0)
+Returned Sales Value = CALCULATE([Total Net Sales], fact_sales[returned] = "Yes")
+Net Retained Sales = [Total Net Sales] - [Returned Sales Value]
+Avg Delivery Days = AVERAGE(fact_sales[delivery_days])
+Avg Customer Rating = AVERAGE(fact_sales[customer_rating])
+
+-- 4. Time-Intelligence & Trend Measures
+Sales LY (Same Period) = CALCULATE([Total Net Sales], DATEADD(dim_date[full_date], -1, YEAR))
+YoY Sales Growth % = DIVIDE([Total Net Sales] - [Sales LY (Same Period)], [Sales LY (Same Period)], BLANK())
+
+Prior Month Sales = CALCULATE([Total Net Sales], PREVIOUSMONTH(dim_date[full_date]))
+MoM Sales Growth % = DIVIDE([Total Net Sales] - [Prior Month Sales], [Prior Month Sales], BLANK())
+
+Moving Avg 3M Sales =
+AVERAGEX(
+    DATESINPERIOD(dim_date[full_date], MAX(dim_date[full_date]), -3, MONTH),
+    [Total Net Sales]
+)
+
+-- 5. Ranking & Share Measures
+Revenue Share % =
+DIVIDE(
+    [Total Net Sales],
+    CALCULATE([Total Net Sales], ALL(fact_sales)),
+    0
+)
+
+Product Revenue Rank =
+RANKX(
+    ALL(dim_product[product_name]),
+    [Total Net Sales],
+    ,
+    DESC,
+    DENSE
+)
+
+Top 10 Products Sales =
+CALCULATE(
+    [Total Net Sales],
+    TOPN(10, ALL(dim_product[product_name]), [Total Net Sales], DESC)
+)
