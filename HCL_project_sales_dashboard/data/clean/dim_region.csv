@@ -1,0 +1,49 @@
+region_key,region_name,state,city
+1,East,Bihar,Bhagalpur
+2,East,Bihar,Gaya
+3,East,Bihar,Patna
+4,East,Jharkhand,Dhanbad
+5,East,Jharkhand,Jamshedpur
+6,East,Jharkhand,Ranchi
+7,East,Odisha,Bhubaneswar
+8,East,Odisha,Cuttack
+9,East,Odisha,Rourkela
+10,East,West Bengal,Durgapur
+11,East,West Bengal,Howrah
+12,East,West Bengal,Kolkata
+13,North,Delhi,Dwarka
+14,North,Delhi,New Delhi
+15,North,Delhi,Rohini
+16,North,Haryana,Faridabad
+17,North,Haryana,Gurugram
+18,North,Haryana,Panipat
+19,North,Punjab,Amritsar
+20,North,Punjab,Jalandhar
+21,North,Punjab,Ludhiana
+22,North,Uttar Pradesh,Kanpur
+23,North,Uttar Pradesh,Lucknow
+24,North,Uttar Pradesh,Noida
+25,South,Andhra Pradesh,Guntur
+26,South,Andhra Pradesh,Vijayawada
+27,South,Andhra Pradesh,Visakhapatnam
+28,South,Karnataka,Bengaluru
+29,South,Karnataka,Hubli
+30,South,Karnataka,Mysuru
+31,South,Kerala,Kochi
+32,South,Kerala,Kozhikode
+33,South,Kerala,Thiruvananthapuram
+34,South,Tamil Nadu,Chennai
+35,South,Tamil Nadu,Coimbatore
+36,South,Tamil Nadu,Madurai
+37,West,Goa,Margao
+38,West,Goa,Panaji
+39,West,Goa,Vasco da Gama
+40,West,Gujarat,Ahmedabad
+41,West,Gujarat,Surat
+42,West,Gujarat,Vadodara
+43,West,Maharashtra,Mumbai
+44,West,Maharashtra,Nagpur
+45,West,Maharashtra,Pune
+46,West,Rajasthan,Jaipur
+47,West,Rajasthan,Jodhpur
+48,West,Rajasthan,Udaipur

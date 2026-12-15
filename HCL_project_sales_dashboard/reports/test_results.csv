@@ -1,0 +1,18 @@
+test_name,status,detail
+T01 No duplicate Transaction_IDs,PASS,OK
+"T02 Raw row count minus 84 duplicates = 7,000",PASS,OK
+T03 Zero missing required FK/financial fields,PASS,OK
+"T04 Positive Sales, Unit_Price, Quantity",PASS,OK
+"T05 Recovered Discounts strictly in [0, 1]",PASS,OK
+T06 Age outliers (<18 or >100) remediated,PASS,OK
+T07 Multi-format dates normalized & Delivery >= Order,PASS,OK
+T08 Star Schema referential integrity (0 orphans),PASS,OK
+T09 Region slicer has exactly 4 clean regions,PASS,OK
+T10 Regional slice totals sum to 100% grand total,PASS,OK
+T11 Python CSV totals equal SQLite totals,PASS,OK
+T12 Total Sales within 0.1% of source truth,PASS,OK
+T13 SQL reporting views match fact_sales,PASS,OK
+T14 Top 10 products query returns 10 sorted rows,PASS,OK
+T15 Monthly trend has 24 months summing to total,PASS,OK
+T16 KPI JSON matches fact_sales metrics,PASS,OK
+T17 Streamlit dashboard_logic matches SQL & slicers,PASS,OK

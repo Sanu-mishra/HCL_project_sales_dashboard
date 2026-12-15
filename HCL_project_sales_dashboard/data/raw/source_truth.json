@@ -1,0 +1,12 @@
+{
+  "raw_row_count": 7084,
+  "clean_row_count": 7000,
+  "duplicates_removed": 84,
+  "valid_total_gross_sales": 95643992.57,
+  "valid_total_sales": 76731189.27,
+  "valid_total_cost": 51603306.61,
+  "valid_total_profit": 25127882.66,
+  "valid_total_units": 21068,
+  "returned_orders": 880,
+  "returned_sales": 9037760.77
+}
